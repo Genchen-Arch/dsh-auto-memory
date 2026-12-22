@@ -1,0 +1,32 @@
+name: Tests
+
+"on":
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Node unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Syntax-check JavaScript sources
+        run: |
+          for file in index.js client.js lib/*.js tests/*.mjs; do
+            node --check "$file"
+          done
+
+      - name: Run tests
+        run: npm test

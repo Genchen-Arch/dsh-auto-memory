@@ -1,0 +1,62 @@
+{
+  "name": "@local/dsh-auto-memory",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Automatic long-term memory for DeepSeek Harness: judges each completed turn, deduplicates and updates facts, injects relevant memories into new sessions, and provides a panel and memory tool to view, edit, and delete them.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "auto-memory",
+    "long-term-memory",
+    "ai-memory"
+  ],
+  "author": "Genchen-Arch (https://github.com/Genchen-Arch)",
+  "homepage": "https://github.com/Genchen-Arch/dsh-auto-memory#readme",
+  "bugs": {
+    "url": "https://github.com/Genchen-Arch/dsh-auto-memory/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Genchen-Arch/dsh-auto-memory.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/extractor.test.mjs tests/backfill.test.mjs tests/host.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

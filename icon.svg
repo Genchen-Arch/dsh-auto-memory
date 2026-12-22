@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="am-bookmark" x1="12" y1="6" x2="25" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8C85FF"/>
+      <stop offset="1" stop-color="#5266E8"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.5 8.5C10.5 7.12 11.62 6 13 6H23C24.38 6 25.5 7.12 25.5 8.5V29.5L18 24.7L10.5 29.5V8.5Z" fill="url(#am-bookmark)"/>
+  <path d="M18 10.6L19.3 13.9L22.6 15.2L19.3 16.5L18 19.8L16.7 16.5L13.4 15.2L16.7 13.9L18 10.6Z" fill="#FFFFFF" fill-opacity="0.94"/>
+  <circle cx="22.2" cy="21.3" r="1.15" fill="#FFFFFF" fill-opacity="0.82"/>
+</svg>

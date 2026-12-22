@@ -1,0 +1,18 @@
+# Auto memory bundle row. All other settings use the documented defaults in
+# README.md; edit this config (or the row in the profile's cordis.patch.yml)
+# and reload the plugin to change them.
+#
+#   autoExtract: initial state of automatic per-turn memory; the memory panel's
+#     switch is authoritative after the first saved toggle.
+#   maxMemories: optional stored-memory cap. 0 = unlimited (default); a
+#     positive integer (up to 1000000) enables a limit.
+#   maxInjected: maximum memories selected for one request (1-30).
+#   provider/model: optional explicit extraction route; leave empty to follow
+#     the session's current model or the profile default.
+- insert:
+    - id: auto-memory
+      name: '@local/dsh-auto-memory'
+      config:
+        autoExtract: true
+        maxMemories: 0
+        maxInjected: 8

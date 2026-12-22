@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auto memory",
+    "description": "Automatically decides after each completed main-session turn which durable facts about you are worth keeping, reconciles them with existing memories (add, update, merge, or forget), and injects relevant memories into new sessions. Open Memory above the account row at the bottom of the sidebar to view, search, add, edit, pin, or delete memories; the model can also use the memory tool. An explicit backfill action can process earlier ordinary conversations into the same memory store when the user asks; it excludes archived, subagent/side, and the triggering session. Automatic review sends that turn's user and assistant text plus existing memories to the selected review model and stores memories locally in this DSH profile. Only completed ordinary sessions are reviewed; side conversations and subagents are skipped, and review failures never interrupt a turn. Turning Automatic memory off stops both automatic review and automatic injection while keeping existing memories; you and the memory tool can still manage them manually. Relevance is local lexical, pinned, category, and recency scoring rather than embeddings."
+  }
+}

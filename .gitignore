@@ -1,0 +1,17 @@
+# Dependencies and test artifacts
+node_modules/
+coverage/
+*.tgz
+*.log
+
+# Local secrets and editor/OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local DSH runtime data: never commit real memories or session transcripts
+.tmp/
+sessions/
+storages/
+*.zstd
