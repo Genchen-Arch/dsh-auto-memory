@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-auto-memory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "description": "Automatic long-term memory for DeepSeek Harness: judges each completed turn, deduplicates and updates facts, injects relevant memories into new sessions, and provides a panel and memory tool to view, edit, and delete them.",
@@ -44,7 +44,7 @@
     "CONTRIBUTING.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-alpha.1"
   },
   "dsh": {
     "bundle": {

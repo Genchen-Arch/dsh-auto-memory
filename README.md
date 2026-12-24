@@ -2,13 +2,13 @@
 
 为 DeepSeek Harness 增加类似 ChatGPT 的长期记忆：每轮对话后自动判断什么值得记住，自动去重、补充与更新，并在新会话中按相关性把记忆带入上下文。你可以随时查看、搜索、修改、置顶和删除这些记忆。
 
-> **非官方社区插件**：本项目不是 DeepSeek 官方项目。当前在 DeepSeek Harness `0.3.0-rc.4` 上验证；插件使用 DSH 的 Host/Client 扩展 API，而 DSH 仍处于预发布阶段，升级 DSH 后可能需要适配。
+> **非官方社区插件**：本项目不是 DeepSeek 官方项目。当前在 DeepSeek Harness `0.4.0-alpha.1` 上验证；插件使用 DSH 的 Host/Client 扩展 API，而 DSH 仍处于预发布阶段，升级 DSH 后可能需要适配。
 
 ## 安装
 
 ### 环境要求
 
-- 可安装第三方插件的 DeepSeek Harness Desktop 或 Web，已验证版本 `0.3.0-rc.4`；`package.json` 声明 `engines.dsh: ^0.3.0-rc.4`。
+- 可安装第三方插件的 DeepSeek Harness Desktop 或 Web，已验证版本 `0.4.0-alpha.1`；`package.json` 声明 `engines.dsh: ^0.4.0-alpha.1`。
 - 侧栏管理面板需要 DSH Web 服务与已认证的 owner 页面；无 Web UI 的 profile 仍可使用 Host 侧的自动整理与 `memory` 工具，但看不到面板。
 - 插件没有第三方运行依赖、没有构建步骤、没有安装脚本。从 GitHub 安装时由 DSH 插件管理器调用本机 Git/pnpm 获取并安装本仓库。
 - 需要一个可用的整理模型（默认跟随当前会话模型或 profile 默认模型）；自动整理与历史回填会消耗模型调用额度。
@@ -182,6 +182,12 @@ CI（`.github/workflows/test.yml`）在每次 push 与 pull request 上用 Node.
 - `.github/workflows/test.yml` — GitHub Actions 持续集成。
 - `SECURITY.md`、`CONTRIBUTING.md` — 私密报告渠道与开发约定。
 
+## 版本与兼容性
+
+- **v1.0.1（当前）**：适配 DeepSeek Harness `0.4.0-alpha.1`，`engines.dsh` 更新为 `^0.4.0-alpha.1`。已在 DSH `0.4.0-alpha.1` 上验证插件加载、已有记忆读取与运行时注入、`memory` 工具、历史回填模型调用和侧栏入口。
+- **v1.0.0**：首个开源版本，支持 DSH `0.3.0-rc.4`。
+- DSH 仍处于预发布阶段。升级 DSH 后如果插件被拒绝加载，请查看插件页的版本提示，并核对本节的已验证版本；本插件不使用版本豁免。
+
 ## 许可证
 
 本项目采用 [MIT License](LICENSE)，Copyright © 2026 Genchen-Arch。你可以按许可证条款使用、复制、修改、合并、发布、分发、再许可及销售本软件，但需在副本或重要部分中保留版权声明与许可声明；软件按“原样”提供，不含担保。
@@ -190,7 +196,7 @@ CI（`.github/workflows/test.yml`）在每次 push 与 pull request 上用 Node.
 
 ## English summary
 
-**Auto memory** is an unofficial community plugin that adds ChatGPT-style long-term memory to DeepSeek Harness, released under the [MIT License](LICENSE) (Copyright © 2026 Genchen-Arch). It requires DSH `0.3.0-rc.4` or a later compatible `0.3.x` release within the declared `engines.dsh` range. Install it from the sidebar **Plugins → Add plugin** using the Git address `github:Genchen-Arch/dsh-auto-memory`, or add a local checkout by absolute path. The plugin has no runtime dependencies, build step, or install scripts; tests need Node.js 24 and run with `npm test`.
+**Auto memory** is an unofficial community plugin that adds ChatGPT-style long-term memory to DeepSeek Harness, released under the [MIT License](LICENSE) (Copyright © 2026 Genchen-Arch). Version `1.0.1` requires DSH `0.4.0-alpha.1` or a later compatible `0.4.x` release within the declared `engines.dsh` range. Install it from the sidebar **Plugins → Add plugin** using the Git address `github:Genchen-Arch/dsh-auto-memory`, or add a local checkout by absolute path. The plugin has no runtime dependencies, build step, or install scripts; tests need Node.js 24 and run with `npm test`.
 
 After every completed main-session turn, a small background model call decides which durable facts about the user are worth keeping and reconciles them against existing memories. A deterministic post-pass deduplicates near-identical additions (turning them into updates), validates ids, protects pinned memories from automatic deletion, enforces any optional capacity limit (unlimited by default), and ignores malformed operations. Each model prompt snapshots opaque revisions of the memories it shows; writes are applied only if those memories have not been edited, deleted, or updated by another extraction or backfill in the meantime, so stale model output is counted as `stale`/`skipped` and never overwrites newer content. Relevant memories are selected locally (bilingual lexical matching, pin priority, category boosts and recency; core fallback for new sessions) and injected as hidden runtime context before each model step.
 
